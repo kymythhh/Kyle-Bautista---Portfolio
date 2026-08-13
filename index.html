@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Portfolio of Kyle Bautista — Frontend Developer specializing in intuitive web and mobile interfaces." />
+    <title>Kyle Bautista — Frontend Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="./output.css" rel="stylesheet">
+</head>
+<body>
+    <header class="navbar fixed top-0 left-0 w-full h-[60px] bg-navbar border-bottom flex items-center justify-between px-[clamp(1rem,4vw,2.5rem)] py-0 z-[1000]">
+        <nav class="nav-links flex gap-[clamp(1rem,2vw,1.875rem)] text-[clamp(0.75rem,1vw,0.9rem)]">
+            <a href="#home" class="nav-item active" data-target="home">Home</a>
+            <a href="#about" class="nav-item" data-target="about">About</a>
+            <a href="#skills" class="nav-item" data-target="skills">Skills</a>
+            <a href="#projects" class="nav-item" data-target="projects">Projects</a>
+        </nav>
+        <div class="nav-phone font-mono text-[var(--color-text-muted)] text-[clamp(0.65rem,0.8vw,0.75rem)] flex items-center gap-[8px]">
+            <i class="fa-solid fa-phone"></i> <span>0929-759-3391</span>
+        </div>
+    </header>
+
+    <main class="content-container mt-[0px] md:mt-[60px]">
+        <!-- HOME -->
+        <section id="home" class="section active flex flex-col-reverse md:flex-row min-h-[calc(100vh-60px)]">
+            <div class="home-left w-full md:w-[50%] px-[clamp(1.5rem,4vw,4rem)] py-[clamp(2.5rem,5vw,5rem)] flex flex-col justify-center">
+                <div class="brand-title">
+                    <span class="first-name font-serif text-[clamp(2rem,4.5vw,3.5rem)] block tracking-[0.1em] leading-[1] text-[var(--color-text-main)]">KYLE</span>
+                    <h1 class="last-name font-serif text-[clamp(3.5rem,8vw,6.5rem)] font-[900] leading-[0.9] tracking-[-0.02em] mb-[clamp(15px,2vw,20px)]">BAUTISTA</h1>
+                </div>
+                <p class="subtitle font-mono text-[clamp(0.75rem,1vw,0.9rem)] text-[var(--color-text-muted)] tracking-[0.15em] mb-[clamp(25px,4vw,40px)]">Frontend Developer</p>
+
+                <div class="cta-buttons flex flex-wrap gap-[15px] mb-[clamp(30px,5vw,60px)]">
+                    <a href="#" class="btn btn-outline">
+                        Resume
+                    </a>
+                    <a href="#projects" class="btn btn-outline">
+                        Projects
+                    </a>
+                </div>
+
+                <div class="social-links flex flex-wrap gap-[clamp(0.85rem,2vw,1.25rem)] text-[clamp(0.8rem,1vw,0.9rem)] text-[var(--color-text-muted)] font-[var(--font-mono)]">
+                    <a href="https://github.com/kymythhh" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+                    <a href="https://www.facebook.com/kylmyth" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.instagram.com/kylmyth_/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://www.tiktok.com/@kylmyth?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <div class="home-right w-full md:w-[50%] h-[300px] sm:h-[380px] md:h-auto relative overflow-hidden">
+                <div class="bg-overlay absolute top-0 left-0 w-full h-full z-[2]"></div>
+                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1200&auto=format&fit=crop" alt="Workspace Setup" class="hero-bg-img" />
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="section flex flex-col md:flex-row">
+            <div class="about-left w-full md:w-[50%] flex flex-col justify-center px-[clamp(1.5rem,4vw,3.75rem)] py-[clamp(2.5rem,5vw,5rem)]">
+                <h1 class="page-title text-[clamp(2.25rem,5vw,4rem)]">ABOUT</h1>
+                <a href="mailto:kylebautista2226@gmail.com" class="email-link font-mono text-[clamp(0.75rem,0.9vw,0.85rem)] text-[var(--color-text-muted)] mb-[clamp(20px,3vw,30px)] break-all">kylebautista2226@gmail.com</a>
+
+                <div class="about-body text-[clamp(0.85rem,1.1vw,1rem)]">
+                    <p>Frontend Developer with a passion for creating intuitive and engaging user experiences.</p>
+                    <p class="mt-2">My greatest strength is translating ideas into functional and aesthetically pleasing web and mobile applications.</p>
+                </div>
+
+                <div class="location-tag mt-[clamp(24px,4vw,40px)] pt-[20px] border-top text-[clamp(0.75rem,0.9vw,0.8rem)] text-[var(--color-text-muted)] font-mono">
+                    <p>Sampaloc Manila, Philippines</p>
+                    <p class="sub-loc mt-[4px] text-[0.75rem]">-- Sancho Panza, National University --</p>
+                </div>
+            </div>
+            <div class="about-right w-full md:w-[50%] min-h-[clamp(280px,40vh,500px)] md:min-h-full relative">
+                <div class="bg-overlay absolute top-0 left-0 w-full h-full z-[2]"></div>
+                <img src="assets/me.jpg" alt="Kyle Bautista Portrait" class="about-portrait-img" />
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills" class="section px-[clamp(1rem,3vw,3rem)] py-[clamp(2rem,4vw,3rem)]">
+            <div class="resume-grid skills-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[clamp(1.5rem,3vw,2.5rem)]">
+                <!-- Software Skills -->
+                <div class="resume-col">
+                    <h2 class="section-heading">SOFTWARE SKILLS</h2>
+                    <div class="skill-group flex flex-col gap-[20px] mb-[40px]">
+                        <div class="skill-item">
+                            <span class="skill-badge">Jv</span>
+                            <span class="skill-name">Java</span>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 90%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <span class="skill-badge">Ht</span>
+                            <span class="skill-name">HTML</span>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 95%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <span class="skill-badge">Cs</span>
+                            <span class="skill-name">CSS</span>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 85%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <span class="skill-badge">Js</span>
+                            <span class="skill-name">JavaScript</span>
+                            <div class="progress-bar">
+                                <div class="progress" style="width: 80%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2 class="section-heading">LANGUAGES</h2>
+                    <div class="skill-group flex flex-col gap-[20px] mb-[40px]">
+                        <div class="skill-item">
+                            <span class="skill-badge">E</span> <span class="skill-name">English</span>
+                            <div class="progress-bar"><div class="progress" style="width: 60%;"></div></div>
+                        </div>
+
+                        <div class="skill-item">
+                            <span class="skill-badge">F</span> <span class="skill-name">Filipino</span>
+                            <div class="progress-bar"><div class="progress" style="width: 98%;"></div></div>
+                        </div>
+                    </div>
+
+                    <h2 class="section-heading">PERSONAL SKILLS</h2>
+                    <p class="simple-list">Hard Working &bull; Team Work &bull; Fast Learner</p>
+                </div>
+
+                <!-- Experience & Education -->
+                <div class="resume-col">
+                    <h2 class="section-heading">EXPERIENCE</h2>
+                    <div class="timeline flex flex-col gap-[24px] relative pl-[20px] border-left">
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <span class="timeline-date">2024-present</span>
+                            <h3 class="timeline-title">NATIONAL UNIVERSITY</h3>
+                            <p class="timeline-sub">Student</p>
+                        </div>
+                    </div>
+
+                    <h2 class="section-heading mt-[30px]">EDUCATION</h2>
+                    <div class="education-block">
+                        <h3>BS in Information Technology,</h3>
+                        <p>National University</p>
+                    </div>
+                </div>
+
+                <!-- Skills & Hobbies -->
+                <div class="resume-col">
+                    <h2 class="section-heading">WHAT CAN I DO?</h2>
+                    <p class="simple-list">Building User Interfaces &bull; Single-Page Applications &bull; Responsive Web Design</p>
+                    <p class="simple-list">Interactive Design &bull; Animations & Motion &bull; Cross-Platform Development</p>
+                    <p class="simple-list">State Management &bull; Performance Optimization</p>
+
+                    <h2 class="section-heading mt-[35px]">TECH STACK</h2>
+                    <p class="simple-list">HTML5 & CSS3 &bull; JavaScript</p>
+                    <p class="simple-list">UI Frameworks &bull; Version Control</p>
+                    <p class="simple-list">WCAG &bull; RESTful APIs &bull; Node</p>
+                    <p class="simple-list">React &bull; Vue</p>
+                    <p class="simple-list">Angular &bull; TypeScript</p>
+
+                    <h2 class="section-heading mt-[35px]">HOBBIES & INTERESTS</h2>
+                    <div class="hobbies-grid grid-hobby grid grid-cols-2 gap-[clamp(0.75rem,1.5vw,1rem)]">
+                        <div class="hobby-card">
+                            <div class="hobby-icon"><i class="fa-solid fa-gamepad"></i></div>
+                            <span>Gaming</span>
+                        </div>
+                        <div class="hobby-card">
+                            <div class="hobby-icon"><i class="fa-solid fa-code"></i></div>
+                            <span>Coding</span>
+                        </div>
+                        <div class="hobby-card">
+                            <div class="hobby-icon"><i class="fa-solid fa-rocket"></i></div>
+                            <span>Science Fiction</span>
+                        </div>
+                        <div class="hobby-card">
+                            <div class="hobby-icon"><i class="fa-solid fa-plane"></i></div>
+                            <span>Travel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="section px-[clamp(1rem,3vw,3rem)] py-[clamp(2rem,4vw,3rem)]">
+            <h1 class="page-title text-[clamp(2.25rem,5vw,4rem)]">PROJECTS</h1>
+
+            <div class="filter-container flex flex-wrap gap-[clamp(0.5rem,1vw,0.75rem)] mb-[clamp(20px,3vw,30px)]">
+                <button class="filter-btn active" data-filter="all">ALL</button>
+                <button class="filter-btn" data-filter="mobile-application">MOBILE APPLICATION</button>
+                <button class="filter-btn" data-filter="web-application">WEB APPLICATION</button>
+            </div>
+
+            <p class="instruction-text font-mono text-[clamp(0.65rem,0.8vw,0.75rem)] text-[#888888] mb-[25px] tracking-[0.1rem]"><i class="fa-solid fa-arrow-down"></i> CLICK ANY CARD TO REVEAL PROJECT DETAILS</p>
+
+            <div class="portfolio-grid grid-projects grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[clamp(1rem,2vw,1.5rem)]">
+                <!-- Card 01 -->
+                <div class="project-card" data-category="mobile-application">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <span class="card-badge">01</span>
+                            <div class="card-img-wrapper">
+                                <img src="assets/Calma.jpg" alt="Calma Mobile Application Preview" />
+                            </div>
+
+                            <div class="card-info">
+                                <p class="card-meta">MOBILE APPLICATION &bull; 2025</p>
+                                <h3 class="card-title">Calma</h3>
+                                <div class="card-tags flex flex-wrap gap-1">
+                                    <span>Android Studio</span><span>Java</span><span>XML</span>
+                                </div>
+                            </div>
+                            <span class="flip-hint">CLICK TO FLIP</span>
+                        </div>
+
+                        <div class="card-back">
+                            <p class="card-meta">MOBILE APPLICATION &bull; 2025</p>
+                            <h3 class="card-title-back">Calma</h3>
+                            <p class="card-desc">Wellness application for managing stress and anxiety.</p>
+                            <div class="card-tags margin-bottom flex flex-wrap gap-1">
+                                <span>Android Studio</span><span>Java</span><span>XML</span>
+                            </div>
+
+                            <div class="card-actions flex flex-col gap-2 sm:flex-row">
+                                <a href="assets/Calma.png" target="_blank" rel="noopener noreferrer" class="btn btn-white text-[clamp(0.75rem,0.9vw,0.85rem)]" onclick="event.stopPropagation();">
+                                    VIEW PROJECT
+                                </a>
+                                <a href="https://github.com/kymythhh/BabyCalma2.0" target="_blank" rel="noopener noreferrer" class="btn btn-outline text-[clamp(0.75rem,0.9vw,0.85rem)]" onclick="event.stopPropagation();">
+                                    GITHUB
+                                </a>
+                                <button class="btn btn-outline btn-back text-[clamp(0.75rem,0.9vw,0.85rem)]">&larr; BACK</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 02 -->
+                <div class="project-card" data-category="web-application">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <span class="card-badge">02</span>
+                            <div class="card-img-wrapper">
+                                <img src="assets/Aurex.png" alt="Aurex Web Application Preview" />
+                            </div>
+
+                            <div class="card-info">
+                                <p class="card-meta">WEB APPLICATION &bull; 2026</p>
+                                <h3 class="card-title">Aurex</h3>
+                                <div class="card-tags flex flex-wrap gap-1">
+                                    <span>HTML</span><span>CSS</span><span>JAVASCRIPT</span>
+                                </div>
+                            </div>
+                            <span class="flip-hint">CLICK TO FLIP</span>
+                        </div>
+
+                        <div class="card-back">
+                            <p class="card-meta">WEB APPLICATION &bull; 2026</p>
+                            <h3 class="card-title-back">Aurex</h3>
+                            <p class="card-desc">A Web Application for Premium Car Rental System.</p>
+                            <div class="card-tags margin-bottom flex flex-wrap gap-1">
+                                <span>HTML</span><span>CSS</span><span>JAVASCRIPT</span>
+                            </div>
+
+                            <div class="card-actions flex flex-col gap-2 sm:flex-row">
+                                <a href="files/abtAurex.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-white text-[clamp(0.75rem,0.9vw,0.85rem)]" onclick="event.stopPropagation();">
+                                    VIEW PROJECT
+                                </a>
+                                <a href="https://github.com/kymythhh/Aurex" target="_blank" rel="noopener noreferrer" class="btn btn-outline text-[clamp(0.75rem,0.9vw,0.85rem)]" onclick="event.stopPropagation();">
+                                    GITHUB
+                                </a>
+                                <button class="btn btn-outline btn-back text-[clamp(0.75rem,0.9vw,0.85rem)]">&larr; BACK</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 03 -->
+                <div class="project-card" data-category="web-application">
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <span class="card-badge">03</span>
+                            <div class="card-img-wrapper">
+                                <img src="assets/Emp1.jpg" alt="EmpowerED Application Preview" />
+                            </div>
+
+                            <div class="card-info">
+                                <p class="card-meta">MOBILE & WEB &bull; 2026</p>
+                                <h3 class="card-title">EmpowerED</h3>
+                                <div class="card-tags flex flex-wrap gap-1">
+                                    <span>HTML</span><span>CSS</span><span>JAVASCRIPT</span>
+                                </div>
+                            </div>
+                            <span class="flip-hint">CLICK TO FLIP</span>
+                        </div>
+
+                        <div class="card-back">
+                            <p class="card-meta">MOBILE & WEB &bull; 2026</p>
+                            <h3 class="card-title-back">EmpowerED</h3>
+                            <p class="card-desc">Interactive learning management system providing flexible tools to reduce educational barriers.</p>
+                            <div class="card-tags margin-bottom flex flex-wrap gap-1">
+                                <span>HTML</span><span>CSS</span><span>JAVASCRIPT</span>
+                            </div>
+
+                            <div class="card-actions flex flex-col gap-2 sm:flex-row">
+                                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-white text-[clamp(0.75rem,0.9vw,0.85rem)]" onclick="event.stopPropagation();">
+                                    VIEW PROJECT
+                                </a>
+                                <a href="https://github.com/kymythhh" target="_blank" rel="noopener noreferrer" class="btn btn-outline text-[clamp(0.75rem,0.9vw,0.85rem)]" onclick="event.stopPropagation();">
+                                    GITHUB
+                                </a>
+                                <button class="btn btn-outline btn-back text-[clamp(0.75rem,0.9vw,0.85rem)]">&larr; BACK</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
