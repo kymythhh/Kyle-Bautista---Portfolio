@@ -17,6 +17,28 @@ html {
     scroll-padding-top: 60px;
 }
 
+::selection {
+    background-color: var(--color-text-main);
+    color: var(--color-bg-main);
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg-main);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border-main);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-muted);
+}
+
 @layer base {
     body {
         background-color: var(--color-bg-main);
@@ -26,6 +48,7 @@ html {
         overflow-x: hidden;
         overflow-y: auto;
         -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
     }
 
     section {
@@ -47,6 +70,12 @@ html {
         font-family: inherit;
         color: inherit;
         cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+        outline: 2px solid var(--color-text-main);
+        outline-offset: 3px;
     }
 }
 
@@ -98,27 +127,56 @@ html {
         background-color: rgba(255, 255, 255, 0.05);
     }
 
-    #home {
+    #home,
+    #about {
         flex-direction: column;
         padding: 0;
         margin-top: 0;
+    }
 
-        @media (width >= 48rem) {
+    @media (min-width: 48rem) {
+        #home,
+        #about {
             flex-direction: row;
         }
     }
 
-    .home-left,
+    .home-left {
+        width: 100%;
+        padding: clamp(40px, 6vw, 80px) clamp(20px, 4vw, 60px);
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: flex-start;
+        text-align: left;
+    }
+
     .about-left {
         width: 100%;
         padding: clamp(40px, 6vw, 80px) clamp(20px, 4vw, 60px);
         display: flex;
         flex-direction: column;
         justify-content: center;
+        align-items: flex-start;
+        text-align: left;
+    }
 
-        @media (width >= 48rem) {
+    @media (min-width: 48rem) {
+        .home-left,
+        .about-left {
             width: 50%;
+            justify-content: center;
         }
+    }
+
+    /* Fluid Portrait Wrapper */
+    .about-portrait-wrapper {
+        width: clamp(280px, 38vw, 650px);
+        height: clamp(280px, 38vw, 650px);
+        border-radius: 9999px;
+        overflow: hidden;
+        border: 1px solid var(--color-border-main);
+        flex-shrink: 0;
     }
 
     .hero-bg-img,
@@ -127,15 +185,12 @@ html {
         height: 100%;
         object-fit: cover;
         filter: grayscale(100%) contrast(120%) brightness(0.6);
+        transition: filter 0.5s ease;
     }
 
-    #about {
-        flex-direction: column;
-        padding: 0;
-
-        @media (width >= 48rem) {
-            flex-direction: row;
-        }
+    .hero-bg-img:hover,
+    .about-portrait-img:hover {
+        filter: grayscale(80%) contrast(110%) brightness(0.75);
     }
 
     .about-body p {
@@ -145,21 +200,87 @@ html {
         margin-bottom: clamp(16px, 2vw, 24px);
         max-width: clamp(300px, 80vw, 500px);
     }
+
+    .tech-category-title {
+        font-family: var(--font-mono);
+        font-size: clamp(0.7rem, 0.8vw, 0.75rem);
+        color: var(--color-text-muted);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+    }
+
+    .tag {
+        font-family: var(--font-mono);
+        font-size: clamp(0.7rem, 0.85vw, 0.78rem);
+        color: var(--color-text-muted);
+        background-color: var(--color-card-bg);
+        border: 1px solid var(--color-border-main);
+        padding: 6px 14px;
+        border-radius: 4px;
+        letter-spacing: 0.03em;
+        transition: all 0.25s ease;
+        user-select: none;
+    }
+
+    .tag:hover {
+        color: var(--color-text-main);
+        border-color: var(--color-text-muted);
+        background-color: rgba(255, 255, 255, 0.04);
+        transform: translateY(-1px);
+    }
+
+    .hobby-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 14px;
+        background-color: var(--color-card-bg);
+        border: 1px solid var(--color-border-main);
+        border-radius: 4px;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--color-text-main);
+        transition: all 0.25s ease;
+    }
+
+    .hobby-card:hover {
+        border-color: var(--color-text-muted);
+        background-color: rgba(255, 255, 255, 0.04);
+        transform: translateY(-1px);
+    }
+
+    .hobby-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 4px;
+        background-color: #1a1a1c;
+        border: 1px solid var(--color-border-main);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        color: var(--color-text-main);
+        flex-shrink: 0;
+    }
 }
 
 @layer utilities {
     .content-container {
         margin-top: 0;
+    }
 
-        @media (width >= 48rem) {
+    @media (min-width: 48rem) {
+        .content-container {
             margin-top: 60px;
         }
     }
 
     .bg-overlay {
         background: linear-gradient(to bottom, var(--color-bg-main) 0%, transparent 40%);
+    }
 
-        @media (width >= 48rem) {
+    @media (min-width: 48rem) {
+        .bg-overlay {
             background: linear-gradient(to right, var(--color-bg-main) 0%, transparent 40%);
         }
     }
@@ -195,12 +316,16 @@ html {
         grid-template-columns: 1fr;
         gap: clamp(20px, 3vw, 40px);
         padding-top: 20px;
+    }
 
-        @media (width >= 48rem) {
-            grid-template-columns: 1fr 1fr;
+    @media (min-width: 48rem) {
+        .skills-grid {
+            grid-template-columns: repeat(2, 1fr);
         }
+    }
 
-        @media (width >= 64rem) {
+    @media (min-width: 64rem) {
+        .skills-grid {
             grid-template-columns: 1fr 1.2fr 1fr;
         }
     }
@@ -317,32 +442,12 @@ html {
         grid-template-columns: 1fr;
         gap: clamp(12px, 2vw, 20px);
         margin-top: 15px;
+    }
 
-        @media (width >= 24rem) {
-            grid-template-columns: 1fr 1fr;
+    @media (min-width: 24rem) {
+        .grid-hobby {
+            grid-template-columns: repeat(2, 1fr);
         }
-    }
-
-    .hobby-card {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 8px;
-        font-size: 0.75rem;
-        color: var(--color-text-muted);
-    }
-
-    .hobby-icon {
-        width: clamp(42px, 5vw, 50px);
-        height: clamp(42px, 5vw, 50px);
-        border-radius: 50%;
-        background-color: #1a1a1c;
-        border: 1px solid var(--color-border-main);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: clamp(0.95rem, 1.2vw, 1.1rem);
-        color: var(--color-text-main);
     }
 
     .filter-btn {
@@ -366,12 +471,16 @@ html {
         display: grid;
         grid-template-columns: 1fr;
         gap: clamp(18px, 2.5vw, 32px);
+    }
 
-        @media (width >= 48rem) {
+    @media (min-width: 48rem) {
+        .grid-projects {
             grid-template-columns: repeat(2, 1fr);
         }
+    }
 
-        @media (width >= 64rem) {
+    @media (min-width: 64rem) {
+        .grid-projects {
             grid-template-columns: repeat(3, 1fr);
         }
     }
@@ -388,6 +497,7 @@ html {
         height: 100%;
         transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
         transform-style: preserve-3d;
+        will-change: transform;
     }
 
     .project-card.flipped .card-inner {
@@ -402,12 +512,14 @@ html {
         width: 100%;
         height: 100%;
         backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
         background-color: var(--color-card-bg);
         border: 1px solid var(--color-border-main);
         padding: clamp(16px, 2.5vw, 24px);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        border-radius: 4px;
     }
 
     .card-badge {
@@ -429,8 +541,10 @@ html {
         overflow: hidden;
         filter: grayscale(100%);
         transition: filter 0.3s ease;
+    }
 
-        @media (width <= 48rem) {
+    @media (max-width: 48rem) {
+        .card-img-wrapper {
             filter: grayscale(0%);
         }
     }
@@ -525,11 +639,12 @@ html {
         gap: 16px;
     }
 
-    .card-actions .btn,
+    .card-actions button,
+    .card-actions a,
     .btn-back {
-        background: none !important;
-        border: none !important;
-        padding: 0 !important;
+        background: transparent;
+        border: none;
+        padding: 0;
         height: auto;
         font-family: var(--font-mono);
         font-size: 0.68rem;

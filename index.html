@@ -18,6 +18,7 @@
             <a href="#about" class="nav-item" data-target="about">About</a>
             <a href="#skills" class="nav-item" data-target="skills">Skills</a>
             <a href="#projects" class="nav-item" data-target="projects">Projects</a>
+            <a href="#contact" class="nav-item" data-target="contact">Contact</a>
         </nav>
         <div class="nav-phone font-mono text-[var(--color-text-muted)] text-[clamp(0.65rem,0.8vw,0.75rem)] flex items-center gap-[8px]">
             <i class="fa-solid fa-phone"></i> <span>0929-759-3391</span>
@@ -27,64 +28,146 @@
     <main class="content-container mt-[30px] md:mt-[60px]">
         <!-- HOME -->
         <section id="home" class="section active flex flex-col-reverse md:flex-row min-h-[calc(100vh-60px)]">
-            <div class="home-left w-full md:w-[50%] px-[clamp(1.5rem,4vw,4rem)] py-[clamp(2.5rem,5vw,5rem)] flex flex-col justify-center">
-                <div class="brand-title">
-                    <span class="first-name font-serif text-[clamp(2rem,4.5vw,3.5rem)] block tracking-[0.1em] leading-[1] text-[var(--color-text-main)]">KYLE</span>
-                    <h1 class="last-name font-serif text-[clamp(3.5rem,8vw,6.5rem)] font-[900] leading-[0.9] tracking-[-0.02em] mb-[clamp(15px,2vw,20px)]">BAUTISTA</h1>
-                </div>
-                <p class="subtitle font-mono text-[clamp(0.75rem,1vw,0.9rem)] text-[var(--color-text-muted)] tracking-[0.15em] mb-[clamp(25px,4vw,40px)]">Frontend Developer</p>
+            <div class="home-left w-full md:w-[50%] px-[clamp(1.5rem,4vw,4rem)] py-[clamp(2.5rem,5vw,5rem)] flex flex-col justify-center items-center text-left">
+                <div class="content-wrapper max-w-[450px] w-full flex flex-col items-start">
+                    <div class="brand-title">
+                        <span class="first-name font-serif text-[clamp(2rem,4.5vw,3.5rem)] block tracking-[0.1em] leading-[1] text-[var(--color-text-main)]">KYLE</span>
+                        <h1 class="last-name font-serif text-[clamp(3.5rem,8vw,6.5rem)] font-[900] leading-[0.9] tracking-[-0.02em] mb-[clamp(15px,2vw,20px)]">BAUTISTA</h1>
+                    </div>
+                    <p class="subtitle font-mono text-[clamp(0.75rem,1vw,0.9rem)] text-[var(--color-text-muted)] tracking-[0.15em] mb-[clamp(25px,4vw,40px)]">Frontend Developer</p>
 
-                <div class="cta-buttons flex flex-wrap gap-[15px] mb-[clamp(30px,5vw,60px)]">
-                    <a href="#" class="btn btn-outline">
-                        Resume
-                    </a>
-                    <a href="#projects" class="btn btn-outline">
-                        Projects
-                    </a>
-                </div>
+                    <div class="cta-buttons flex flex-wrap gap-[15px] mb-[clamp(30px,5vw,60px)]">
+                        <a href="#" class="btn btn-outline">Resume</a>
+                        <a href="#projects" class="btn btn-outline">Projects</a>
+                    </div>
 
-                <div class="social-links flex flex-wrap gap-[clamp(0.85rem,2vw,1.25rem)] text-[clamp(0.8rem,1vw,0.9rem)] text-[var(--color-text-muted)] font-[var(--font-mono)]">
-                    <a href="https://github.com/kymythhh" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-                    <a href="https://www.facebook.com/kylmyth" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-                    <a href="https://www.instagram.com/kylmyth_/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
-                    <a href="https://www.tiktok.com/@kylmyth?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i></a>
+                    <div class="social-links flex flex-wrap gap-[clamp(0.85rem,2vw,1.25rem)] text-[clamp(0.8rem,1vw,0.9rem)] text-[var(--color-text-muted)] font-[var(--font-mono)]">
+                        <a href="https://github.com/kymythhh" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://www.facebook.com/kylmyth" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/kylmyth_/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://www.tiktok.com/@kylmyth?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-tiktok"></i></a>
+                    </div>
                 </div>
             </div>
 
-            <div class="home-right w-full md:w-[50%] h-[300px] sm:h-[380px] md:h-auto relative overflow-hidden">
-                <div class="bg-overlay absolute top-0 left-0 w-full h-full z-[2]"></div>
-                <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1200&auto=format&fit=crop" alt="Workspace Setup" class="hero-bg-img" />
+            <div class="home-right w-full md:w-[50%] min-h-[520px] relative overflow-hidden flex flex-col items-center justify-center p-4 sm:p-6 md:p-10 gap-3">
+                <!-- CARD 1: JavaScript -->
+                <div class="relative z-30 w-full max-w-[480px] rounded-xl overflow-hidden bg-[#181818]/95 border border-white/10 shadow-[0_15px_35px_rgba(0,0,0,0.6)] backdrop-blur-md transform transition-all duration-500 hover:scale-[1.03] hover:rotate-0 -rotate-2 -translate-x-2">
+                    <div class="flex items-center justify-between px-3 py-1.5 bg-[#121212] border-b border-white/5 select-none">
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]/80"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]/80"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#27c93f]/80"></div>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs font-mono text-yellow-400">
+                            <i class="fa-brands fa-js"></i>
+                            <span>developer.js</span>
+                        </div>
+                    </div>
+                    <div class="p-3.5 font-mono text-xs leading-relaxed text-gray-300">
+                        <div><span class="text-purple-400">const</span> <span class="text-blue-400">developer</span> = {</div>
+                        <div class="pl-4"><span class="text-red-400">name</span>: <span class="text-emerald-400">'Kyle Bautista'</span>,</div>
+                        <div class="pl-4"><span class="text-red-400">role</span>: <span class="text-emerald-400">'Frontend Developer'</span></div>
+                        <div>};</div>
+                    </div>
+                </div>
+
+                <!-- CARD 2: Tailwind CSS -->
+                <div class="relative z-20 w-full max-w-[480px] rounded-xl overflow-hidden bg-[#181818]/95 border border-white/10 shadow-[0_15px_35px_rgba(0,0,0,0.6)] backdrop-blur-md transform transition-all duration-500 hover:scale-[1.03] hover:rotate-0 rotate-2 translate-x-3 -mt-2">
+                    <div class="flex items-center justify-between px-3 py-1.5 bg-[#121212] border-b border-white/5 select-none">
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]/80"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]/80"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#27c93f]/80"></div>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs font-mono text-cyan-400">
+                            <i class="fa-brands fa-css3-alt"></i>
+                            <span>styles.css (Tailwind CSS)</span>
+                        </div>
+                    </div>
+                    <div class="p-3.5 font-mono text-xs leading-relaxed text-gray-300">
+                        <div><span class="text-purple-400">@import</span> <span class="text-emerald-400">"tailwindcss"</span>;</div>
+                        <div><span class="text-yellow-300">.glass-card</span> {</div>
+                        <div class="pl-4"><span class="text-purple-400">@apply</span> <span class="text-cyan-300">bg-slate-900/80 backdrop-blur-md border border-slate-700</span>;</div>
+                        <div>}</div>
+                    </div>
+                </div>
+
+                <!-- CARD 3: Bootstrap HTML -->
+                <div class="relative z-10 w-full max-w-[480px] rounded-xl overflow-hidden bg-[#181818]/95 border border-white/10 shadow-[0_15px_35px_rgba(0,0,0,0.6)] backdrop-blur-md transform transition-all duration-500 hover:scale-[1.03] hover:rotate-0 -rotate-1 -translate-x-1 -mt-2">
+                    <div class="flex items-center justify-between px-3 py-1.5 bg-[#121212] border-b border-white/5 select-none">
+                        <div class="flex items-center gap-1.5">
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]/80"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]/80"></div>
+                            <div class="w-2.5 h-2.5 rounded-full bg-[#27c93f]/80"></div>
+                        </div>
+                        <div class="flex items-center gap-2 text-xs font-mono text-purple-400">
+                            <i class="fa-brands fa-bootstrap"></i>
+                            <span>component.html (Bootstrap)</span>
+                        </div>
+                    </div>
+                    <div class="p-3.5 font-mono text-xs leading-relaxed text-gray-300">
+                        <div>&lt;<span class="text-red-400">div</span> <span class="text-yellow-300">class</span>=<span class="text-emerald-400">"container py-4"</span>&gt;</div>
+                        <div class="pl-4">&lt;<span class="text-red-400">div</span> <span class="text-yellow-300">class</span>=<span class="text-emerald-400">"card bg-dark text-white"</span>&gt;UI Component&lt;/<span class="text-red-400">div</span>&gt;</div>
+                        <div>&lt;/<span class="text-red-400">div</span>&gt;</div>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- ABOUT -->
-        <section id="about" class="section flex flex-col md:flex-row">
-            <div class="about-left w-full md:w-[50%] flex flex-col justify-center px-[clamp(1.5rem,4vw,3.75rem)] py-[clamp(2.5rem,5vw,5rem)]">
-                <h1 class="page-title text-[clamp(2.25rem,5vw,4rem)]">ABOUT</h1>
-                <a href="mailto:kylebautista2226@gmail.com" class="email-link font-mono text-[clamp(0.75rem,0.9vw,0.85rem)] text-[var(--color-text-muted)] mb-[clamp(20px,3vw,30px)] break-all">kylebautista2226@gmail.com</a>
-
-                <div class="about-body text-[clamp(0.85rem,1.1vw,1rem)]">
-                    <p>Frontend Developer with a passion for creating intuitive and engaging user experiences.</p>
-                    <p class="mt-2">My greatest strength is translating ideas into functional and aesthetically pleasing web and mobile applications.</p>
-                </div>
-
-                <div class="location-tag mt-[clamp(24px,4vw,40px)] pt-[20px] border-top text-[clamp(0.75rem,0.9vw,0.8rem)] text-[var(--color-text-muted)] font-mono">
-                    <p>Sampaloc Manila, Philippines</p>
-                    <p class="sub-loc mt-[4px] text-[0.75rem]">-- Sancho Panza, National University --</p>
+        <section id="about" class="section flex flex-col-reverse md:flex-row items-center justify-center min-h-[calc(100vh-60px)] px-[clamp(1rem,3vw,3rem)] py-[clamp(2rem,4vw,3rem)] gap-8">
+            <div class="about-right w-full md:w-1/2 flex items-center justify-center p-4">
+                <div class="about-portrait-wrapper">
+                    <img src="assets/me.jpg" alt="Portrait" class="about-portrait-img w-full h-full object-cover" />
                 </div>
             </div>
-            <div class="about-right w-full md:w-[50%] min-h-[clamp(280px,40vh,500px)] md:min-h-full relative">
-                <div class="bg-overlay absolute top-0 left-0 w-full h-full z-[2]"></div>
-                <img src="assets/me.jpg" alt="Kyle Bautista Portrait" class="about-portrait-img" />
+
+            <div class="about-left w-full md:w-1/2 flex flex-col lg:flex-row gap-8 items-start">
+                <div class="flex-1">
+                    <h1 class="page-title">ABOUT</h1>
+                    <p class="font-mono text-xs text-[var(--color-text-muted)] mb-6">
+                        ✉ <a href="mailto:kylebautista2225@gmail.com" class="hover:text-[var(--color-text-main)]">kylebautista2225@gmail.com</a>
+                    </p>
+
+                    <div class="about-body">
+                        <p>Frontend Developer with a passion for creating intuitive and engaging user experiences.</p>
+                        <p>My greatest strength is translating ideas into functional and aesthetically pleasing web and mobile applications.</p>
+                    </div>
+
+                    <div class="border-t border-[var(--color-border-main)] pt-4 mt-6 font-mono text-xs text-[var(--color-text-muted)]">
+                        <p>Sampaloc Manila, Philippines</p>
+                        <p>-- Sancho Panza, National University --</p>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-[220px] flex flex-col gap-3">
+                    <h3 class="font-mono text-xs text-[var(--color-text-muted)] tracking-wider mb-1">HOBBIES</h3>
+                    <div class="hobby-card">
+                        <div class="hobby-icon"><i class="fa-solid fa-gamepad"></i></div>
+                        <span>Gaming</span>
+                    </div>
+                    <div class="hobby-card">
+                        <div class="hobby-icon"><i class="fa-solid fa-code"></i></div>
+                        <span>Coding</span>
+                    </div>
+                    <div class="hobby-card">
+                        <div class="hobby-icon"><i class="fa-solid fa-rocket"></i></div>
+                        <span>Science Fiction</span>
+                    </div>
+                    <div class="hobby-card">
+                        <div class="hobby-icon"><i class="fa-solid fa-plane"></i></div>
+                        <span>Travel</span>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- SKILLS -->
         <section id="skills" class="section px-[clamp(1rem,3vw,3rem)] py-[clamp(2rem,4vw,3rem)]">
             <div class="resume-grid skills-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[clamp(1.5rem,3vw,2.5rem)]">
-                <!-- Software Skills -->
                 <div class="resume-col">
                     <h2 class="section-heading">SOFTWARE SKILLS</h2>
                     <div class="skill-group flex flex-col gap-[20px] mb-[40px]">
@@ -135,10 +218,9 @@
                     </div>
 
                     <h2 class="section-heading">PERSONAL SKILLS</h2>
-                    <p class="simple-list">Hard Working &bull; Team Work &bull; Fast Learner</p>
+                    <p class="simple-list">&bull; Hard Working &bull; Team Work &bull; Fast Learner</p>
                 </div>
 
-                <!-- Experience & Education -->
                 <div class="resume-col">
                     <h2 class="section-heading">EXPERIENCE</h2>
                     <div class="timeline flex flex-col gap-[24px] relative pl-[20px] border-left">
@@ -157,39 +239,12 @@
                     </div>
                 </div>
 
-                <!-- Skills & Hobbies -->
                 <div class="resume-col">
                     <h2 class="section-heading">WHAT CAN I DO?</h2>
-                    <p class="simple-list">Building User Interfaces &bull; Single-Page Applications &bull; Responsive Web Design</p>
-                    <p class="simple-list">Interactive Design &bull; Animations & Motion &bull; Cross-Platform Development</p>
-                    <p class="simple-list">State Management &bull; Performance Optimization</p>
+                    <div id="what-i-can-do-list" class="tag-container flex flex-wrap gap-2.5 mb-[35px]"></div>
 
-                    <h2 class="section-heading mt-[35px]">TECH STACK</h2>
-                    <p class="simple-list">HTML5 & CSS3 &bull; JavaScript</p>
-                    <p class="simple-list">UI Frameworks &bull; Version Control</p>
-                    <p class="simple-list">WCAG &bull; RESTful APIs &bull; Node</p>
-                    <p class="simple-list">React &bull; Vue</p>
-                    <p class="simple-list">Angular &bull; TypeScript</p>
-
-                    <h2 class="section-heading mt-[35px]">HOBBIES & INTERESTS</h2>
-                    <div class="hobbies-grid grid-hobby grid grid-cols-2 gap-[clamp(0.75rem,1.5vw,1rem)]">
-                        <div class="hobby-card">
-                            <div class="hobby-icon"><i class="fa-solid fa-gamepad"></i></div>
-                            <span>Gaming</span>
-                        </div>
-                        <div class="hobby-card">
-                            <div class="hobby-icon"><i class="fa-solid fa-code"></i></div>
-                            <span>Coding</span>
-                        </div>
-                        <div class="hobby-card">
-                            <div class="hobby-icon"><i class="fa-solid fa-rocket"></i></div>
-                            <span>Science Fiction</span>
-                        </div>
-                        <div class="hobby-card">
-                            <div class="hobby-icon"><i class="fa-solid fa-plane"></i></div>
-                            <span>Travel</span>
-                        </div>
-                    </div>
+                    <h2 class="section-heading">TECH STACK</h2>
+                    <div id="tech-stack-list" class="tech-stack-grid flex flex-col gap-6 mb-[35px]"></div>
                 </div>
             </div>
         </section>
