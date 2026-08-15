@@ -58,6 +58,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 });
 
+document.addEventListener('DOMContentLoaded', () => {
+    const navbar = document.getElementById('navbar')
+    if (!navbar) return;
+
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 10) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+});
+
 const whatICanDoData = [
     'Frontend Development',
     'Responsive Web Design',
@@ -148,4 +161,92 @@ function renderCategorizedTechStack(categorizedData, targetElementId) {
 document.addEventListener('DOMContentLoaded', () => {
     renderTags(whatICanDoData, 'what-i-can-do-list');
     renderCategorizedTechStack(techStackData, 'tech-stack-list');
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // Selectors specific to your portfolio sections and components
+    const targetedSelectors = [
+        // Home Section
+        '#home .home-left > *',
+        '#home .home-right > *',
+        '#home .content-wrapper > *',
+        
+        // About Section
+        '#about .about-left > *',
+        '#about .about-right > *',
+        '#about .hobby-card',
+        
+        // Skills Section
+        '#skills .resume-col > *',
+        '#skills .skill-item',
+        '#skills .education-block',
+        
+        // Projects Section
+        '#projects > h1',
+        '#projects .filter-container > *',
+        '#projects .instruction-text',
+        '#projects .project-card'
+    ];
+
+    targetedSelectors.forEach(selector => {
+        const elements = document.querySelectorAll(selector);
+        elements.forEach(el => el.classList.add('reveal-element'));
+    });
+
+    const applyStagger = (gridSelector, itemSelector) => {
+        const grids = document.querySelectorAll(gridSelector);
+        grids.forEach(grid => {
+            const items = grid.querySelectorAll(itemSelector);
+            items.forEach((item, index) => {
+                if (index < 6) {
+                    item.classList.add(`stagger-${index + 1}`);
+                }
+            });
+        });
+    };
+
+    // Apply smooth staggered entry animations to lists and grids
+    applyStagger('.portfolio-grid', '.project-card');
+    applyStagger('.hobby', '.hobby-card');
+    applyStagger('.skill-group', '.skill-item');
+
+    // Stagger items inside the Home section for a one-by-one entry effect on open
+    const homeLeftChildren = document.querySelectorAll('#home .content-wrapper > *');
+    homeLeftChildren.forEach((el, index) => {
+        if (index < 6) el.classList.add(`stagger-${index + 1}`);
+    });
+
+    const homeRightCards = document.querySelectorAll('#home .home-right > *');
+    homeRightCards.forEach((el, index) => {
+        if (index < 6) el.classList.add(`stagger-${index + 2}`);
+    });
+
+    // Automatically trigger reveal for the Home section on load
+    setTimeout(() => {
+        const homeElements = document.querySelectorAll('#home .reveal-element');
+        homeElements.forEach(el => el.classList.add('reveal-visible'));
+    }, 100);
+
+    // Intersection Observer for the rest of the sections (About, Skills, Projects)
+    const revealObserverOptions = {
+        root: null,
+        threshold: 0.1,
+        rootMargin: "0px 0px -20px 0px"
+    };
+
+    const elementRevealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('reveal-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, revealObserverOptions);
+
+    // Observe everything except the home section
+    const itemsToWatch = document.querySelectorAll('.reveal-element:not(#home .reveal-element)');
+    itemsToWatch.forEach(item => {
+        elementRevealObserver.observe(item);
+    });
 });

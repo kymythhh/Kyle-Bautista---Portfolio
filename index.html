@@ -12,13 +12,12 @@
     <link href="./output.css" rel="stylesheet">
 </head>
 <body>
-    <header class="navbar fixed top-0 left-0 w-full h-[60px] bg-navbar border-bottom flex items-center justify-between px-[clamp(1rem,4vw,2.5rem)] py-0 z-[1000]">
+    <header id = "navbar" class ="navbar ">
         <nav class="nav-links flex gap-[clamp(1rem,2vw,1.875rem)] text-[clamp(0.75rem,1vw,0.9rem)]">
             <a href="#home" class="nav-item active" data-target="home">Home</a>
             <a href="#about" class="nav-item" data-target="about">About</a>
             <a href="#skills" class="nav-item" data-target="skills">Skills</a>
             <a href="#projects" class="nav-item" data-target="projects">Projects</a>
-            <a href="#contact" class="nav-item" data-target="contact">Contact</a>
         </nav>
         <div class="nav-phone font-mono text-[var(--color-text-muted)] text-[clamp(0.65rem,0.8vw,0.75rem)] flex items-center gap-[8px]">
             <i class="fa-solid fa-phone"></i> <span>0929-759-3391</span>
@@ -28,7 +27,8 @@
     <main class="content-container mt-[30px] md:mt-[60px]">
         <!-- HOME -->
         <section id="home" class="section active flex flex-col-reverse md:flex-row min-h-[calc(100vh-60px)]">
-            <div class="home-left w-full md:w-[50%] px-[clamp(1.5rem,4vw,4rem)] py-[clamp(2.5rem,5vw,5rem)] flex flex-col justify-center items-center text-left">
+
+            <div class="home-left w-full md:w-[50%] px-[clamp(1.5rem,4vw,4rem)] py-[clamp(2.5rem,5vw,5rem)] flex flex-col justify-center items-start md:items-center text-left">
                 <div class="content-wrapper max-w-[450px] w-full flex flex-col items-start">
                     <div class="brand-title">
                         <span class="first-name font-serif text-[clamp(2rem,4.5vw,3.5rem)] block tracking-[0.1em] leading-[1] text-[var(--color-text-main)]">KYLE</span>
@@ -143,7 +143,7 @@
                     </div>
                 </div>
 
-                <div class="w-full lg:w-[220px] flex flex-col gap-3">
+                <div class="hobby w-full lg:w-[220px] flex flex-col gap-5">
                     <h3 class="font-mono text-xs text-[var(--color-text-muted)] tracking-wider mb-1">HOBBIES</h3>
                     <div class="hobby-card">
                         <div class="hobby-icon"><i class="fa-solid fa-gamepad"></i></div>
@@ -167,14 +167,14 @@
 
         <!-- SKILLS -->
         <section id="skills" class="section px-[clamp(1rem,3vw,3rem)] py-[clamp(2rem,4vw,3rem)]">
-            <div class="resume-grid skills-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[clamp(1.5rem,3vw,2.5rem)]">
+            <div class="resume-grid skills-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_1.8fr_1fr] gap-[clamp(2rem,4vw,4rem)]">
                 <div class="resume-col">
-                    <h2 class="section-heading">SOFTWARE SKILLS</h2>
+                    <h2 class="section-heading">PROGRAMMING SKILLS</h2>
                     <div class="skill-group flex flex-col gap-[20px] mb-[40px]">
                         <div class="skill-item">
                             <span class="skill-badge">Jv</span>
                             <span class="skill-name">Java</span>
-                            <div class="progress-bar">
+                            <div class="progress-bar" data-percent="90%">
                                 <div class="progress" style="width: 90%;"></div>
                             </div>
                         </div>
@@ -182,7 +182,7 @@
                         <div class="skill-item">
                             <span class="skill-badge">Ht</span>
                             <span class="skill-name">HTML</span>
-                            <div class="progress-bar">
+                            <div class="progress-bar" data-percent="95%">
                                 <div class="progress" style="width: 95%;"></div>
                             </div>
                         </div>
@@ -190,7 +190,7 @@
                         <div class="skill-item">
                             <span class="skill-badge">Cs</span>
                             <span class="skill-name">CSS</span>
-                            <div class="progress-bar">
+                            <div class="progress-bar" data-percent="85%">
                                 <div class="progress" style="width: 85%;"></div>
                             </div>
                         </div>
@@ -198,7 +198,7 @@
                         <div class="skill-item">
                             <span class="skill-badge">Js</span>
                             <span class="skill-name">JavaScript</span>
-                            <div class="progress-bar">
+                            <div class="progress-bar" data-percent="80%">
                                 <div class="progress" style="width: 80%;"></div>
                             </div>
                         </div>
@@ -208,12 +208,16 @@
                     <div class="skill-group flex flex-col gap-[20px] mb-[40px]">
                         <div class="skill-item">
                             <span class="skill-badge">E</span> <span class="skill-name">English</span>
-                            <div class="progress-bar"><div class="progress" style="width: 60%;"></div></div>
+                            <div class="progress-bar" data-percent="60%">
+                                <div class="progress" style="width: 60%;"></div>
+                            </div>
                         </div>
 
                         <div class="skill-item">
                             <span class="skill-badge">F</span> <span class="skill-name">Filipino</span>
-                            <div class="progress-bar"><div class="progress" style="width: 98%;"></div></div>
+                            <div class="progress-bar" data-percent="98%">
+                                <div class="progress" style="width: 98%;"></div>
+                            </div>
                         </div>
                     </div>
 
