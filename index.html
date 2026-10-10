@@ -12,7 +12,7 @@
     <link href="./output.css" rel="stylesheet">
 </head>
 <body>
-    <header id = "navbar" class ="navbar ">
+    <header id="navbar" class="navbar">
         <nav class="nav-links flex gap-[clamp(1rem,2vw,1.875rem)] text-[clamp(0.75rem,1vw,0.9rem)]">
             <a href="#home" class="nav-item active" data-target="home">Home</a>
             <a href="#about" class="nav-item" data-target="about">About</a>
@@ -54,8 +54,8 @@
 
             <div class="home-right w-full md:w-[50%] min-h-[520px] relative overflow-hidden flex flex-col items-center justify-center p-4 sm:p-6 md:p-10 gap-3">
                 <!-- CARD 1: JavaScript -->
-                <div class="relative z-30 w-full max-w-[480px] rounded-xl overflow-hidden bg-[#181818]/95 border border-white/10 shadow-[0_15px_35px_rgba(0,0,0,0.6)] backdrop-blur-md transform transition-all duration-500 hover:scale-[1.03] hover:rotate-0 -rotate-2 -translate-x-2">
-                    <div class="flex items-center justify-between px-3 py-1.5 bg-[#121212] border-b border-white/5 select-none">
+                <div class="hero-card relative z-30 w-full max-w-[480px] rounded-xl overflow-hidden bg-[var(--color-bg-card,#181818)] border border-[var(--color-border-main,rgba(255,255,255,0.1))] shadow-lg backdrop-blur-md transform transition-all duration-500 hover:scale-[1.03] hover:rotate-0 -rotate-2 -translate-x-2">
+                    <div class="flex items-center justify-between px-3 py-1.5 bg-[var(--color-bg-card-header,#121212)] border-b border-[var(--color-border-main,rgba(255,255,255,0.05))] select-none">
                         <div class="flex items-center gap-1.5">
                             <div class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]/80"></div>
                             <div class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]/80"></div>
@@ -66,7 +66,7 @@
                             <span>developer.js</span>
                         </div>
                     </div>
-                    <div class="p-3.5 font-mono text-xs leading-relaxed text-gray-300">
+                    <div class="p-3.5 font-mono text-xs leading-relaxed text-[var(--color-text-main,#d1d5db)]">
                         <div><span class="text-purple-400">const</span> <span class="text-blue-400">developer</span> = {</div>
                         <div class="pl-4"><span class="text-red-400">name</span>: <span class="text-emerald-400">'Kyle Bautista'</span>,</div>
                         <div class="pl-4"><span class="text-red-400">role</span>: <span class="text-emerald-400">'Frontend Developer'</span></div>
@@ -75,8 +75,8 @@
                 </div>
 
                 <!-- CARD 2: Tailwind CSS -->
-                <div class="relative z-20 w-full max-w-[480px] rounded-xl overflow-hidden bg-[#181818]/95 border border-white/10 shadow-[0_15px_35px_rgba(0,0,0,0.6)] backdrop-blur-md transform transition-all duration-500 hover:scale-[1.03] hover:rotate-0 rotate-2 translate-x-3 -mt-2">
-                    <div class="flex items-center justify-between px-3 py-1.5 bg-[#121212] border-b border-white/5 select-none">
+                <div class="hero-card relative z-20 w-full max-w-[480px] rounded-xl overflow-hidden bg-[var(--color-bg-card,#181818)] border border-[var(--color-border-main,rgba(255,255,255,0.1))] shadow-lg backdrop-blur-md transform transition-all duration-500 hover:scale-[1.03] hover:rotate-0 rotate-2 translate-x-3 -mt-2">
+                    <div class="flex items-center justify-between px-3 py-1.5 bg-[var(--color-bg-card-header,#121212)] border-b border-[var(--color-border-main,rgba(255,255,255,0.05))] select-none">
                         <div class="flex items-center gap-1.5">
                             <div class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]/80"></div>
                             <div class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]/80"></div>
@@ -87,7 +87,7 @@
                             <span>styles.css (Tailwind CSS)</span>
                         </div>
                     </div>
-                    <div class="p-3.5 font-mono text-xs leading-relaxed text-gray-300">
+                    <div class="p-3.5 font-mono text-xs leading-relaxed text-[var(--color-text-main,#d1d5db)]">
                         <div><span class="text-purple-400">@import</span> <span class="text-emerald-400">"tailwindcss"</span>;</div>
                         <div><span class="text-yellow-300">.glass-card</span> {</div>
                         <div class="pl-4"><span class="text-purple-400">@apply</span> <span class="text-cyan-300">bg-slate-900/80 backdrop-blur-md border border-slate-700</span>;</div>
@@ -96,8 +96,8 @@
                 </div>
 
                 <!-- CARD 3: Bootstrap HTML -->
-                <div class="relative z-10 w-full max-w-[480px] rounded-xl overflow-hidden bg-[#181818]/95 border border-white/10 shadow-[0_15px_35px_rgba(0,0,0,0.6)] backdrop-blur-md transform transition-all duration-500 hover:scale-[1.03] hover:rotate-0 -rotate-1 -translate-x-1 -mt-2">
-                    <div class="flex items-center justify-between px-3 py-1.5 bg-[#121212] border-b border-white/5 select-none">
+                <div class="hero-card relative z-10 w-full max-w-[480px] rounded-xl overflow-hidden bg-[var(--color-bg-card,#181818)] border border-[var(--color-border-main,rgba(255,255,255,0.1))] shadow-lg backdrop-blur-md transform transition-all duration-500 hover:scale-[1.03] hover:rotate-0 -rotate-1 -translate-x-1 -mt-2">
+                    <div class="flex items-center justify-between px-3 py-1.5 bg-[var(--color-bg-card-header,#121212)] border-b border-[var(--color-border-main,rgba(255,255,255,0.05))] select-none">
                         <div class="flex items-center gap-1.5">
                             <div class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]/80"></div>
                             <div class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]/80"></div>
@@ -108,7 +108,7 @@
                             <span>component.html (Bootstrap)</span>
                         </div>
                     </div>
-                    <div class="p-3.5 font-mono text-xs leading-relaxed text-gray-300">
+                    <div class="p-3.5 font-mono text-xs leading-relaxed text-[var(--color-text-main,#d1d5db)]">
                         <div>&lt;<span class="text-red-400">div</span> <span class="text-yellow-300">class</span>=<span class="text-emerald-400">"container py-4"</span>&gt;</div>
                         <div class="pl-4">&lt;<span class="text-red-400">div</span> <span class="text-yellow-300">class</span>=<span class="text-emerald-400">"card bg-dark text-white"</span>&gt;UI Component&lt;/<span class="text-red-400">div</span>&gt;</div>
                         <div>&lt;/<span class="text-red-400">div</span>&gt;</div>
@@ -263,7 +263,7 @@
                 <button class="filter-btn" data-filter="web-application">WEB APPLICATION</button>
             </div>
 
-            <p class="instruction-text font-mono text-[clamp(0.65rem,0.8vw,0.75rem)] text-[#888888] mb-[25px] tracking-[0.1rem]"><i class="fa-solid fa-arrow-down"></i> CLICK ANY CARD TO REVEAL PROJECT DETAILS</p>
+            <p class="instruction-text font-mono text-[clamp(0.65rem,0.8vw,0.75rem)] text-[var(--color-text-muted,#888888)] mb-[25px] tracking-[0.1rem]"><i class="fa-solid fa-arrow-down"></i> CLICK ANY CARD TO REVEAL PROJECT DETAILS</p>
 
             <div class="portfolio-grid grid-projects grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[clamp(1rem,2vw,1.5rem)]">
                 <!-- Card 01 -->
@@ -388,6 +388,19 @@
             </div>
         </section>
     </main>
+
+    <!-- Floating Theme Switcher Control -->
+    <div class="theme-switcher-pill fixed bottom-6 right-6 z-50 flex items-center p-[3px] rounded-full border border-[var(--color-border-main,#e5e7eb)] bg-[var(--color-bg-pill,rgba(255,255,255,0.9))] shadow-md backdrop-blur-md transition-colors">
+        <button type="button" class="theme-opt-btn flex items-center justify-center w-8 h-8 rounded-full text-[var(--color-text-muted,#6b7280)] hover:text-[var(--color-text-main,#111827)] transition-all duration-200" data-theme-val="system" title="System Theme">
+            <i class="fa-solid fa-desktop text-sm"></i>
+        </button>
+        <button type="button" class="theme-opt-btn flex items-center justify-center w-8 h-8 rounded-full text-[var(--color-text-muted,#6b7280)] hover:text-[var(--color-text-main,#111827)] transition-all duration-200" data-theme-val="light" title="Light Theme">
+            <i class="fa-solid fa-sun text-sm"></i>
+        </button>
+        <button type="button" class="theme-opt-btn flex items-center justify-center w-8 h-8 rounded-full text-[var(--color-text-muted,#6b7280)] hover:text-[var(--color-text-main,#111827)] transition-all duration-200" data-theme-val="dark" title="Dark Theme">
+            <i class="fa-regular fa-moon text-sm"></i>
+        </button>
+    </div>
 
     <script src="script.js"></script>
 </body>

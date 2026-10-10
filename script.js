@@ -1,46 +1,106 @@
 document.addEventListener('DOMContentLoaded', () => {
+    initNavigation();
+    initThemeSwitcher();
+    initProjectCards();
+    initProjectFilters();
+    initDynamicTags();
+    initScrollAnimations();
+});
 
+/* Navigation & Header Scroll State */
+function initNavigation() {
     const navItems = document.querySelectorAll('.nav-item');
-    const sections = document.querySelectorAll('.section');
-    
+    const sections = document.querySelectorAll('.section, section');
+    const navbar = document.getElementById('navbar');
+
     navItems.forEach(item => {
         item.addEventListener('click', (e) => {
-        e.preventDefault();
-        const targetId = item.getAttribute('data-target');
-        const targetSection = document.getElementById(targetId);
+            e.preventDefault();
+            const targetId = item.getAttribute('data-target');
+            const targetSection = document.getElementById(targetId);
 
-        if (targetSection) {
-            targetSection.scrollIntoView({ behavior: 'smooth' });
-        }
+            if (targetSection) {
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            }
         });
     });
 
-    //Nav Item
     window.addEventListener('scroll', () => {
         let currentSectionId = '';
+        const scrollPosition = window.scrollY;
 
-        sections.forEach(section => {
-        const sectionTop = section.offsetTop - 100;
-        const sectionHeight = section.clientHeight;
-        if (window.scrollY >= sectionTop && window.scrollY < sectionTop + sectionHeight) {
-            currentSectionId = section.getAttribute('id');
+        // Header shadow/shrink state
+        if (navbar) {
+            navbar.classList.toggle('scrolled', scrollPosition > 10);
         }
+
+        // Active navigation indicator
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - 120;
+            const sectionHeight = section.clientHeight;
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                currentSectionId = section.getAttribute('id');
+            }
         });
 
         navItems.forEach(item => {
-        item.classList.remove('active');
-        if (item.getAttribute('data-target') === currentSectionId) {
-            item.classList.add('active');
-        }
+            item.classList.toggle('active', item.getAttribute('data-target') === currentSectionId);
+        });
+    });
+}
+
+function initThemeSwitcher() {
+    const themeButtons = document.querySelectorAll('.theme-opt-btn');
+    if (!themeButtons.length) return;
+
+    const getStoredTheme = () => localStorage.getItem('theme') || 'system';
+
+    const applyTheme = (theme) => {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const shouldBeDark = theme === 'dark' || (theme === 'system' && prefersDark);
+
+        // Toggle global dark class on HTML element
+        document.documentElement.classList.toggle('dark', shouldBeDark);
+
+        // Update floating switcher active button
+        themeButtons.forEach(btn => {
+            const isActive = btn.getAttribute('data-theme-val') === theme;
+            btn.classList.toggle('active', isActive);
+        });
+    };
+
+    themeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const selectedTheme = btn.getAttribute('data-theme-val');
+            localStorage.setItem('theme', selectedTheme);
+            applyTheme(selectedTheme);
         });
     });
 
-    //Flip
-    document.querySelectorAll('.project-card').forEach(card => {
-        card.addEventListener('click', () => card.classList.toggle('flipped'));
+    // Listen for system preference updates
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+        if (getStoredTheme() === 'system') {
+            applyTheme('system');
+        }
     });
 
-    //Filtering
+    // Initial load
+    applyTheme(getStoredTheme());
+}
+
+/* Interactive Project Cards (Flip behavior) */
+function initProjectCards() {
+    document.querySelectorAll('.project-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+            // Prevent flip when clicking external project action links
+            if (e.target.closest('a')) return;
+            card.classList.toggle('flipped');
+        });
+    });
+}
+
+/* Project Category Filtering */
+function initProjectFilters() {
     const filterButtons = document.querySelectorAll('.filter-btn');
     const projectCards = document.querySelectorAll('.project-card');
 
@@ -52,25 +112,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const filter = btn.getAttribute('data-filter');
             projectCards.forEach(card => {
                 const category = card.getAttribute('data-category');
-                card.style.display = (filter === 'all' || category === filter) ? 'block' : 'none';
+                const isMatch = filter === 'all' || category === filter;
+                card.style.display = isMatch ? 'block' : 'none';
             });
         });
     });
-});
+}
 
-document.addEventListener('DOMContentLoaded', () => {
-    const navbar = document.getElementById('navbar')
-    if (!navbar) return;
-
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 10) {
-            navbar.classList.add('scrolled');
-        } else {
-            navbar.classList.remove('scrolled');
-        }
-    });
-});
-
+/* Dynamic Renderers for Skills & Tech Stack Tags */
 const whatICanDoData = [
     'Frontend Development',
     'Responsive Web Design',
@@ -81,34 +130,11 @@ const whatICanDoData = [
 ];
 
 const techStackData = {
-    'Languages': [
-        'JavaScript',
-        'TypeScript',
-        'Java',
-        'HTML5',
-        'CSS3'
-    ],
-    'Frameworks & Libraries': [
-        'React',
-        'Next.js',
-        'Vue.js',
-        'Node.js',
-        'Express.js'
-    ],
-    'Styling & UI': [
-        'Tailwind CSS',
-        'SCSS',
-        'Styled Components'
-    ],
-    'Tools & Deployment': [
-        'Vite',
-        'Webpack',
-        'Git',
-        'Vercel',
-        'Android Studio'
-    ]
+    'Languages': ['JavaScript', 'TypeScript', 'Java', 'HTML5', 'CSS3'],
+    'Frameworks & Libraries': ['React', 'Next.js', 'Vue.js', 'Node.js', 'Express.js'],
+    'Styling & UI': ['Tailwind CSS', 'SCSS', 'Styled Components'],
+    'Tools & Deployment': ['Vite', 'Webpack', 'Git', 'Vercel', 'Android Studio']
 };
-
 
 function renderTags(items, targetElementId) {
     const container = document.getElementById(targetElementId);
@@ -158,31 +184,23 @@ function renderCategorizedTechStack(categorizedData, targetElementId) {
     container.replaceChildren(fragment);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+function initDynamicTags() {
     renderTags(whatICanDoData, 'what-i-can-do-list');
     renderCategorizedTechStack(techStackData, 'tech-stack-list');
-});
+}
 
-document.addEventListener('DOMContentLoaded', () => {
-    
-    // Selectors specific to your portfolio sections and components
+/* Intersection Observer Scroll Reveal Animations */
+function initScrollAnimations() {
     const targetedSelectors = [
-        // Home Section
         '#home .home-left > *',
         '#home .home-right > *',
         '#home .content-wrapper > *',
-        
-        // About Section
         '#about .about-left > *',
         '#about .about-right > *',
         '#about .hobby-card',
-        
-        // Skills Section
         '#skills .resume-col > *',
         '#skills .skill-item',
         '#skills .education-block',
-        
-        // Projects Section
         '#projects > h1',
         '#projects .filter-container > *',
         '#projects .instruction-text',
@@ -190,15 +208,12 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     targetedSelectors.forEach(selector => {
-        const elements = document.querySelectorAll(selector);
-        elements.forEach(el => el.classList.add('reveal-element'));
+        document.querySelectorAll(selector).forEach(el => el.classList.add('reveal-element'));
     });
 
     const applyStagger = (gridSelector, itemSelector) => {
-        const grids = document.querySelectorAll(gridSelector);
-        grids.forEach(grid => {
-            const items = grid.querySelectorAll(itemSelector);
-            items.forEach((item, index) => {
+        document.querySelectorAll(gridSelector).forEach(grid => {
+            grid.querySelectorAll(itemSelector).forEach((item, index) => {
                 if (index < 6) {
                     item.classList.add(`stagger-${index + 1}`);
                 }
@@ -206,33 +221,26 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
-    // Apply smooth staggered entry animations to lists and grids
     applyStagger('.portfolio-grid', '.project-card');
     applyStagger('.hobby', '.hobby-card');
     applyStagger('.skill-group', '.skill-item');
 
-    // Stagger items inside the Home section for a one-by-one entry effect on open
-    const homeLeftChildren = document.querySelectorAll('#home .content-wrapper > *');
-    homeLeftChildren.forEach((el, index) => {
+    document.querySelectorAll('#home .content-wrapper > *').forEach((el, index) => {
         if (index < 6) el.classList.add(`stagger-${index + 1}`);
     });
 
-    const homeRightCards = document.querySelectorAll('#home .home-right > *');
-    homeRightCards.forEach((el, index) => {
+    document.querySelectorAll('#home .home-right > *').forEach((el, index) => {
         if (index < 6) el.classList.add(`stagger-${index + 2}`);
     });
 
-    // Automatically trigger reveal for the Home section on load
     setTimeout(() => {
-        const homeElements = document.querySelectorAll('#home .reveal-element');
-        homeElements.forEach(el => el.classList.add('reveal-visible'));
+        document.querySelectorAll('#home .reveal-element').forEach(el => el.classList.add('reveal-visible'));
     }, 100);
 
-    // Intersection Observer for the rest of the sections (About, Skills, Projects)
     const revealObserverOptions = {
         root: null,
         threshold: 0.1,
-        rootMargin: "0px 0px -20px 0px"
+        rootMargin: '0px 0px -20px 0px'
     };
 
     const elementRevealObserver = new IntersectionObserver((entries, observer) => {
@@ -244,9 +252,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }, revealObserverOptions);
 
-    // Observe everything except the home section
-    const itemsToWatch = document.querySelectorAll('.reveal-element:not(#home .reveal-element)');
-    itemsToWatch.forEach(item => {
+    document.querySelectorAll('.reveal-element:not(#home .reveal-element)').forEach(item => {
         elementRevealObserver.observe(item);
     });
-});
+}
