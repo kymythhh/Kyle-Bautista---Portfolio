@@ -7,84 +7,126 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollAnimations();
 });
 
-/* Navigation & Header Scroll State */
+/* Navigation: observer-based active link, no layout reads while scrolling */
 function initNavigation() {
     const navItems = document.querySelectorAll('.nav-item');
-    const sections = document.querySelectorAll('.section, section');
+    const sections = document.querySelectorAll('main > section');
     const navbar = document.getElementById('navbar');
 
     navItems.forEach(item => {
         item.addEventListener('click', (e) => {
             e.preventDefault();
-            const targetId = item.getAttribute('data-target');
-            const targetSection = document.getElementById(targetId);
-
-            if (targetSection) {
-                targetSection.scrollIntoView({ behavior: 'smooth' });
-            }
+            const target = document.getElementById(item.getAttribute('data-target'));
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
         });
     });
 
-    window.addEventListener('scroll', () => {
-        let currentSectionId = '';
-        const scrollPosition = window.scrollY;
-
-        // Header shadow/shrink state
-        if (navbar) {
-            navbar.classList.toggle('scrolled', scrollPosition > 10);
-        }
-
-        // Active navigation indicator
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop - 120;
-            const sectionHeight = section.clientHeight;
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                currentSectionId = section.getAttribute('id');
-            }
-        });
-
+    const setActive = (id) => {
         navItems.forEach(item => {
-            item.classList.toggle('active', item.getAttribute('data-target') === currentSectionId);
+            item.classList.toggle('active', item.getAttribute('data-target') === id);
         });
-    });
+    };
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) setActive(entry.target.id);
+        });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+    sections.forEach(section => sectionObserver.observe(section));
+
+    let scrolled = false;
+    window.addEventListener('scroll', () => {
+        const next = window.scrollY > 10;
+        if (next !== scrolled) {
+            scrolled = next;
+            if (navbar) navbar.classList.toggle('scrolled', next);
+        }
+    }, { passive: true });
 }
 
+/* Theme switcher with animated circular reveal */
 function initThemeSwitcher() {
     const themeButtons = document.querySelectorAll('.theme-opt-btn');
     if (!themeButtons.length) return;
 
-    const getStoredTheme = () => localStorage.getItem('theme') || 'system';
+    const root = document.documentElement;
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const getStoredTheme = () => {
+        try { return localStorage.getItem('theme') || 'system'; }
+        catch { return 'system'; }
+    };
+
+    const setStoredTheme = (theme) => {
+        try { localStorage.setItem('theme', theme); } catch {}
+    };
 
     const applyTheme = (theme) => {
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const shouldBeDark = theme === 'dark' || (theme === 'system' && prefersDark);
-
-        // Toggle global dark class on HTML element
-        document.documentElement.classList.toggle('dark', shouldBeDark);
-
-        // Update floating switcher active button
+        const shouldBeDark = theme === 'dark' || (theme === 'system' && media.matches);
+        root.classList.toggle('dark', shouldBeDark);
         themeButtons.forEach(btn => {
-            const isActive = btn.getAttribute('data-theme-val') === theme;
-            btn.classList.toggle('active', isActive);
+            btn.classList.toggle('active', btn.getAttribute('data-theme-val') === theme);
         });
+    };
+
+    const switchTheme = (theme, originEl) => {
+        const nextIsDark = theme === 'dark' || (theme === 'system' && media.matches);
+        const willChange = nextIsDark !== root.classList.contains('dark');
+
+        // Nothing visually changes (or reduced motion): just update the active button
+        if (!willChange || reducedMotion.matches) {
+            applyTheme(theme);
+            return;
+        }
+
+        if (document.startViewTransition) {
+            const rect = originEl.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            const radius = Math.hypot(
+                Math.max(x, window.innerWidth - x),
+                Math.max(y, window.innerHeight - y)
+            );
+
+            const transition = document.startViewTransition(() => applyTheme(theme));
+
+            transition.ready.then(() => {
+                root.animate(
+                    {
+                        clipPath: [
+                            `circle(0px at ${x}px ${y}px)`,
+                            `circle(${radius}px at ${x}px ${y}px)`
+                        ]
+                    },
+                    {
+                        duration: 700,
+                        easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+                        pseudoElement: '::view-transition-new(root)'
+                    }
+                );
+            }).catch(() => {});
+        } else {
+            // Fallback: smooth color cross-fade
+            root.classList.add('theme-transitioning');
+            applyTheme(theme);
+            setTimeout(() => root.classList.remove('theme-transitioning'), 600);
+        }
     };
 
     themeButtons.forEach(btn => {
         btn.addEventListener('click', () => {
-            const selectedTheme = btn.getAttribute('data-theme-val');
-            localStorage.setItem('theme', selectedTheme);
-            applyTheme(selectedTheme);
+            const theme = btn.getAttribute('data-theme-val');
+            setStoredTheme(theme);
+            switchTheme(theme, btn);
         });
     });
 
-    // Listen for system preference updates
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-        if (getStoredTheme() === 'system') {
-            applyTheme('system');
-        }
+    media.addEventListener('change', () => {
+        if (getStoredTheme() === 'system') applyTheme('system');
     });
 
-    // Initial load
     applyTheme(getStoredTheme());
 }
 
@@ -233,24 +275,38 @@ function initScrollAnimations() {
         if (index < 6) el.classList.add(`stagger-${index + 2}`);
     });
 
-    setTimeout(() => {
-        document.querySelectorAll('#home .reveal-element').forEach(el => el.classList.add('reveal-visible'));
-    }, 100);
+    // Reveal, then drop the stagger delay and will-change so hovers stay snappy
+    const reveal = (el) => {
+        el.classList.add('reveal-visible');
+        setTimeout(() => {
+            el.style.willChange = 'auto';
+            el.className = el.className.replace(/\bstagger-\d\b/g, '').trim();
 
-    const revealObserverOptions = {
-        root: null,
-        threshold: 0.1,
-        rootMargin: '0px 0px -20px 0px'
+            // Start the gentle floating loop on the hero cards, offset per card
+            if (el.classList.contains('hero-card')) {
+                const i = [...el.parentElement.children].indexOf(el);
+                el.style.setProperty('--float-delay', `${i * -2}s`);
+                el.classList.add('is-floating');
+            }
+        }, 1500);
     };
+
+    setTimeout(() => {
+        document.querySelectorAll('#home .reveal-element').forEach(reveal);
+    }, 100);
 
     const elementRevealObserver = new IntersectionObserver((entries, observer) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('reveal-visible');
+                reveal(entry.target);
                 observer.unobserve(entry.target);
             }
         });
-    }, revealObserverOptions);
+    }, {
+        root: null,
+        threshold: 0.1,
+        rootMargin: '0px 0px -20px 0px'
+    });
 
     document.querySelectorAll('.reveal-element:not(#home .reveal-element)').forEach(item => {
         elementRevealObserver.observe(item);
